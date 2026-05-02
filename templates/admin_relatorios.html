@@ -1,0 +1,18 @@
+{% extends "base_admin.html" %}
+{% block content %}
+<div class="admin-container">
+    <h1 class="page-title">📈 Relatórios</h1>
+    <div class="cards">
+        <div class="card"><h3>💰 Faturamento hoje</h3><div class="valor" id="faturamentoHoje">R$ 0,00</div></div>
+        <div class="card"><h3>📈 Faturamento mês</h3><div class="valor" id="faturamentoMes">R$ 0,00</div></div>
+        <div class="card"><h3>🎫 Ticket médio</h3><div class="valor" id="ticketMedio">R$ 0,00</div></div>
+        <div class="card"><h3>📦 Pedidos hoje</h3><div class="valor" id="totalPedidos">0</div></div>
+    </div>
+
+    <section class="painel">
+        <h2>📈 Produtos mais vendidos nos últimos 30 dias</h2>
+        <ul id="produtosMaisVendidos"></ul>
+    </section>
+</div>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+{% endblock %}

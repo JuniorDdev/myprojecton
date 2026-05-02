@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titulo or "Área Administrativa" }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+    <div class="navbar">
+        <div class="brand">
+            <h2>🍔 Sistema de Delivery</h2>
+            <small>Área Administrativa</small>
+        </div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('admin_dashboard') }}">📊 Dashboard</a>
+            <a href="{{ url_for('admin_produtos') }}">🍔 Cardápio</a>
+            <a href="{{ url_for('admin_relatorios') }}">📈 Relatórios</a>
+            <a href="{{ url_for('index') }}" target="_blank">🏠 Loja</a>
+        </div>
+
+        <div class="user-info">
+            <span>👤 {{ session.get("usuario_nome", "Admin") }}</span>
+            <a href="{{ url_for('admin_logout') }}" class="logout-btn">Sair</a>
+        </div>
+    </div>
+
+    {% block content %}{% endblock %}
+</body>
+</html>

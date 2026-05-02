@@ -1,0 +1,50 @@
+{% extends "base_admin.html" %}
+{% block content %}
+<div class="admin-container">
+    <h1 class="page-title">📊 Dashboard Administrativo</h1>
+    <div class="cards">
+        <div class="card"><h3>💰 Faturamento hoje</h3><div class="valor" id="faturamentoHoje">R$ 0,00</div></div>
+        <div class="card"><h3>📈 Faturamento mês</h3><div class="valor" id="faturamentoMes">R$ 0,00</div></div>
+        <div class="card"><h3>🎫 Ticket médio</h3><div class="valor" id="ticketMedio">R$ 0,00</div></div>
+        <div class="card"><h3>📦 Pedidos hoje</h3><div class="valor" id="totalPedidos">0</div></div>
+    </div>
+
+    <section class="painel">
+        <div class="painel-header">
+            <h3>📋 Pedidos Recebidos</h3>
+            <div class="filtros">
+                <select id="filtroStatus">
+                    <option value="">Todos</option>
+                    <option value="novo">Novo</option>
+                    <option value="preparo">Em preparo</option>
+                    <option value="saida">Saiu</option>
+                    <option value="entregue">Entregue</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                <input type="text" id="filtroBusca" placeholder="Buscar cliente ou nº">
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nº</th><th>Cliente</th><th>Endereço</th><th>Total</th><th>Pagamento</th><th>Status</th><th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="listaPedidos"></tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<div class="modal" id="modalDetalhes">
+    <div class="modal-content">
+        <button class="modal-close" onclick="fecharModal()">×</button>
+        <h3>Detalhes do Pedido</h3>
+        <div id="detalhesConteudo"></div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+{% endblock %}

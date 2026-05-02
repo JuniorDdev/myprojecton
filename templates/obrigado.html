@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Pedido Confirmado</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="obrigado-body">
+    <div class="obrigado-card">
+        <div class="sucesso">✅</div>
+        <h1>Pedido Confirmado!</h1>
+        <div class="numero-pedido">Nº {{ pedido.numero_pedido }}</div>
+        <p>Seu pedido foi recebido e está sendo preparado.</p>
+        <p>Tempo estimado: 30 a 45 minutos.</p>
+        <a href="/" class="btn">Fazer novo pedido</a>
+    </div>
+</body>
+</html>

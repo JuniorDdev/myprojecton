@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Finalizar Pedido</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="checkout-body">
+    <header class="header rounded">
+        <h1>🍔 Finalizar Pedido</h1>
+    </header>
+
+    <main class="checkout-container">
+        <h2>Dados para entrega</h2>
+
+        <form id="formPedido">
+            <label>Nome completo *</label>
+            <input type="text" id="clienteNome" required>
+
+            <label>Telefone</label>
+            <input type="tel" id="telefone" placeholder="(98) 99999-9999">
+
+            <label>Endereço completo *</label>
+            <textarea id="endereco" placeholder="Rua, número, bairro, complemento" required></textarea>
+
+            <h2>Forma de pagamento</h2>
+            <label>Escolha o pagamento *</label>
+            <select id="formaPagamento" required>
+                <option value="">Selecione...</option>
+                <option value="dinheiro">Dinheiro</option>
+                <option value="pix">Pix</option>
+                <option value="cartao">Cartão</option>
+            </select>
+
+            <div id="trocoGroup" style="display:none;">
+                <label>Troco para quanto?</label>
+                <input type="number" id="trocoPara" step="0.01" placeholder="Ex: 50.00">
+            </div>
+
+            <section class="resumo-pedido">
+                <h3>Resumo do pedido</h3>
+                <div id="resumoItens"></div>
+                <div class="resumo-item"><span>Subtotal:</span><span id="subtotal">R$ 0,00</span></div>
+                <div class="resumo-item"><span>Taxa de entrega:</span><span id="taxaEntrega">R$ 0,00</span></div>
+                <div class="resumo-item total"><span>Total:</span><span id="total">R$ 0,00</span></div>
+            </section>
+
+            <button type="submit" class="btn-finalizar" id="btnConfirmar">Confirmar Pedido</button>
+            <div class="loading" id="loading">Processando seu pedido...</div>
+        </form>
+
+        <button class="btn-voltar" onclick="window.location.href='/'">← Voltar ao cardápio</button>
+    </main>
+
+    <script>
+        window.TAXA_ENTREGA = Number("{{ taxa_entrega }}");
+    </script>
+    <script src="{{ url_for('static', filename='cliente.js') }}"></script>
+</body>
+</html>

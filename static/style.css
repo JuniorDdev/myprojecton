@@ -1,0 +1,535 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+.header {
+    background: linear-gradient(135deg, #ff6b35, #ff8c42);
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,.1);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.rounded {
+    border-radius: 12px;
+    position: static;
+    margin-bottom: 20px;
+}
+
+.container {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.catalogo {
+    flex: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.produto-card, .carrinho, .card, .painel, .checkout-container, .login-container, .obrigado-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1);
+}
+
+.produto-card {
+    overflow: hidden;
+    transition: transform .2s;
+}
+
+.produto-card:hover {
+    transform: translateY(-4px);
+}
+
+.produto-imagem {
+    width: 100%;
+    height: 170px;
+    background: #ff8c42;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 4rem;
+}
+
+.produto-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.produto-info {
+    padding: 15px;
+}
+
+.produto-nome {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.produto-descricao {
+    color: #666;
+    font-size: .9rem;
+    margin: 8px 0;
+}
+
+.produto-preco {
+    color: #ff6b35;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.produto-estoque {
+    color: #28a745;
+    font-size: .85rem;
+    margin: 8px 0;
+}
+
+.baixo {
+    color: #dc3545;
+}
+
+button, .btn {
+    background: #ff6b35;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: 700;
+}
+
+button:hover, .btn:hover {
+    opacity: .9;
+}
+
+button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.carrinho {
+    flex: 1;
+    padding: 20px;
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.carrinho-item {
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+.carrinho-item-info, .resumo-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.carrinho-item-controles {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.carrinho-total, .total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px solid #eee;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.btn-finalizar {
+    width: 100%;
+    background: #28a745;
+    margin-top: 15px;
+    padding: 13px;
+}
+
+.btn-voltar {
+    width: 100%;
+    background: #6c757d;
+    margin-top: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow: auto;
+}
+
+.modal-content input, .modal-content textarea, input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    margin: 8px 0 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.modal-botoes {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-cancelar, .btn-secundario {
+    background: #6c757d;
+}
+
+.checkout-body {
+    padding: 20px;
+}
+
+.checkout-container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 30px;
+}
+
+.resumo-pedido {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.loading {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.login-body, .obrigado-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-body {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+}
+
+.login-container {
+    padding: 40px;
+    max-width: 420px;
+    width: 100%;
+}
+
+.erro {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+.info {
+    color: #666;
+    text-align: center;
+    margin-top: 20px;
+    font-size: .9rem;
+}
+
+.obrigado-body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.obrigado-card {
+    padding: 40px;
+    max-width: 520px;
+    text-align: center;
+}
+
+.sucesso {
+    font-size: 4rem;
+}
+
+.numero-pedido {
+    background: #f0f0f0;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 20px 0;
+}
+
+.admin-body {
+    background: #f0f2f5;
+}
+
+.navbar {
+    background: #1e3c72;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.nav-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.nav-links a, .logout-btn {
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+}
+
+.nav-links a:hover {
+    background: #2a5298;
+}
+
+.logout-btn {
+    background: #dc3545;
+}
+
+.admin-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    padding: 20px;
+}
+
+.card .valor {
+    color: #1e3c72;
+    font-size: 1.8rem;
+    font-weight: 800;
+}
+
+.painel {
+    padding: 20px;
+}
+
+.painel-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.filtros {
+    display: flex;
+    gap: 10px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 11px;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #f8f9fa;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: .85rem;
+    font-weight: 700;
+}
+
+.status-novo { background: #ffc107; color: #856404; }
+.status-preparo { background: #17a2b8; color: white; }
+.status-saida { background: #28a745; color: white; }
+.status-entregue { background: #6c757d; color: white; }
+.status-cancelado { background: #dc3545; color: white; }
+
+.produto-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    align-items: end;
+    margin: 20px 0;
+}
+
+.checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.checkbox input {
+    width: auto;
+    margin: 0;
+}
+
+.modal-close {
+    float: right;
+    background: #dc3545;
+    padding: 5px 10px;
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .carrinho {
+        position: static;
+    }
+    .filtros {
+        flex-direction: column;
+        width: 100%;
+    }
+}
+
+
+/* ===== Correções da versão 2.1 ===== */
+.header-top {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+}
+
+.admin-home-btn {
+    background: #1e3c72;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.admin-home-btn:hover {
+    background: #2a5298;
+}
+
+.brand h2 {
+    margin-bottom: 2px;
+}
+
+.brand small {
+    opacity: .85;
+}
+
+.page-title {
+    margin-bottom: 18px;
+    color: #1e3c72;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.nav-links a {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.nav-links a:hover {
+    background: #ff6b35;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.painel h2 {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .admin-home-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navbar {
+        align-items: stretch;
+    }
+
+    .brand, .user-info {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .nav-links {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .nav-links a {
+        text-align: center;
+    }
+}

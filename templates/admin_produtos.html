@@ -1,0 +1,46 @@
+{% extends "base_admin.html" %}
+{% block content %}
+<div class="admin-container">
+    <h1 class="page-title">🍔 Cardápio / Produtos</h1>
+    <section class="painel">
+        <h2>🍔 Gerenciar Cardápio</h2>
+
+        <form id="formProduto" class="produto-form">
+            <input type="hidden" id="produtoId">
+            <input type="text" id="nome" placeholder="Nome do produto" required>
+            <input type="text" id="descricao" placeholder="Descrição">
+            <input type="number" id="preco" placeholder="Preço" step="0.01" required>
+            <input type="text" id="categoria" placeholder="Categoria">
+            <input type="number" id="estoque" placeholder="Estoque" required>
+            <input type="url" id="imagemUrl" placeholder="URL da imagem opcional">
+            <label class="checkbox"><input type="checkbox" id="ativo" checked> Produto ativo</label>
+            <button type="submit">Salvar Produto</button>
+            <button type="button" onclick="limparFormulario()">Limpar</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Nome</th><th>Preço</th><th>Estoque</th><th>Status</th><th>Ações</th></tr>
+                </thead>
+                <tbody>
+                {% for p in produtos %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.nome }}</td>
+                        <td>R$ {{ "%.2f"|format(p.preco) }}</td>
+                        <td>{{ p.estoque }}</td>
+                        <td>{{ "Ativo" if p.ativo else "Inativo" }}</td>
+                        <td>
+                            <button onclick='editarProduto({{ p.to_dict()|tojson }})'>Editar</button>
+                            <button onclick="deletarProduto({{ p.id }})">Desativar</button>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+<script src="{{ url_for('static', filename='admin.js') }}"></script>
+{% endblock %}

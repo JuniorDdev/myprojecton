@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lanchonete - Faça seu pedido</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div>
+                <h1>🍔 Lanchonete Delivery</h1>
+                <p>Faça seu pedido online!</p>
+            </div>
+            <a href="{{ url_for('admin_login') }}" class="admin-home-btn">Área Administrativa</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="catalogo" id="catalogo"></section>
+
+        <aside class="carrinho">
+            <h2>🛒 Carrinho</h2>
+            <div id="carrinho-itens" class="carrinho-vazio">Seu carrinho está vazio</div>
+        </aside>
+    </main>
+
+    <div class="modal" id="modalProduto">
+        <div class="modal-content">
+            <h3 id="modalProdutoNome"></h3>
+            <label>Quantidade</label>
+            <input type="number" id="modalQuantidade" min="1" value="1">
+            <label>Observações</label>
+            <textarea id="modalObservacoes" placeholder="Ex: sem cebola, pouco gelo..."></textarea>
+            <div class="modal-botoes">
+                <button class="btn-cancelar" onclick="fecharModal()">Cancelar</button>
+                <button class="btn-confirmar" onclick="adicionarAoCarrinho()">Adicionar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.TAXA_ENTREGA = Number("{{ taxa_entrega }}");
+    </script>
+    <script src="{{ url_for('static', filename='cliente.js') }}"></script>
+</body>
+</html>
